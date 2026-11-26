@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>城市诗歌朗诵夜 · Poetry Reading Night</title>
+<style>
+    /* 页面整体：深墨底色，突出中间的奶油色卡片 */
+    body {
+        font-family: "Songti SC", "SimSun", Georgia, serif;
+        background-color: #2a2723;
+        color: #322c25;
+        text-align: center;
+        line-height: 1.9;
+        letter-spacing: 0.4px;
+    }
+
+    /* 作业要求声明的 .page 样式：除背景色外，其余不允许修改 */
+    .page {
+        display: inline-block;
+        background-color: #FFF6D9;
+        box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+        text-align: left;
+        max-width: 720px;
+    }
+
+    /* ③ 并集选择器：统一各级标题的字体、字距与颜色 */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+        color: #3f3122;
+        letter-spacing: 3px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        font-size: 210%;
+        text-align: center;
+        letter-spacing: 8px;
+        line-height: 2.2;
+    }
+
+    h2 {
+        font-size: 150%;
+        letter-spacing: 5px;
+    }
+
+    h3 {
+        font-size: 125%;
+        letter-spacing: 4px;
+    }
+
+    /* 顶部标题区：上下各压一条深色细带，像诗集的封面 */
+    .title-area {
+        padding: 6px 30px 10px;
+        background-color: #efe2bd;
+        border-top: 6px solid #3f3122;
+        border-bottom: 1px solid #c9b98e;
+    }
+
+    /* 活动介绍区 */
+    .intro-area {
+        padding: 24px 34px 6px;
+    }
+
+    /* 正文段落：用行高与字间距营造留白感 */
+    p {
+        line-height: 2.0;
+        letter-spacing: 0.8px;
+        text-align: justify;
+    }
+
+    /* ④ ID 选择器：只对 id 为 intro 的段落做强调 */
+    p#intro {
+        font-size: 140%;
+        font-weight: bold;
+        color: #a8341f;
+        line-height: 1.9;
+    }
+
+    /* 表格区 */
+    .table-area {
+        padding: 22px 34px 8px;
+    }
+
+    /* 表格：深色表头 + 浅色数据行，靠背景色分层 */
+    table {
+        width: 100%;
+        background-color: #fdf2d6;
+        font-size: 93%;
+        font-family: "Microsoft YaHei", Arial, sans-serif;
+        letter-spacing: 0.2px;
+    }
+
+    th {
+        background-color: #3f3122;
+        color: #f7ecd0;
+        font-weight: bold;
+        text-align: left;
+        line-height: 2.4;
+        letter-spacing: 2px;
+    }
+
+    td {
+        line-height: 2.1;
+        color: #453b30;
+    }
+
+    /* 斑马纹行 */
+    table tr:nth-child(even) {
+        background-color: #f8e8c4;
+    }
+
+    /* 鼠标移入整行高亮 */
+    table tr:hover {
+        background-color: #f3ddaa;
+    }
+
+    /* ① 后代选择器：只有 div 里 table 里的 a 才会被强调 */
+    div table a {
+        font-weight: bold;
+        font-size: 105%;
+        color: #a8341f;
+        letter-spacing: 1px;
+    }
+
+    /* 通用伪类会覆盖上面的颜色，这里补一句让表内链接保持深红 */
+    div table a:link,
+    div table a:visited {
+        color: #a8341f;
+    }
+
+    /* ② 链接伪类：四种状态 */
+    a:link {
+        color: #8a5a2b;
+        text-decoration: none;
+    }
+
+    a:visited {
+        color: #6f6b3f;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #c1502a;
+        text-decoration: underline;
+    }
+
+    a:active {
+        color: #34479c;
+        text-decoration: underline;
+    }
+
+    /* ⑤ 带类名的链接：做成两个色块按钮 */
+    a.red {
+        display: inline-block;
+        color: #a8341f;
+        font-weight: bold;
+        letter-spacing: 2px;
+        background-color: #ffe1cf;
+        border-left: 4px solid #a8341f;
+        padding: 8px 18px;
+    }
+
+    a.blue {
+        display: inline-block;
+        color: #2f5f9e;
+        font-weight: bold;
+        letter-spacing: 2px;
+        background-color: #dde9f6;
+        border-left: 4px solid #2f5f9e;
+        padding: 8px 18px;
+    }
+
+    /* 链接区：上下留白，两条链接纵向排列 */
+    .link-area {
+        padding: 26px 34px 18px;
+        text-align: center;
+    }
+
+    .link-area div {
+        line-height: 3.0;
+    }
+
+    /* ⑥ 伪元素：段落首字放大并变红 */
+    p::first-letter {
+        font-size: 190%;
+        color: #a8341f;
+        font-weight: bold;
+    }
+
+    /* ⑥ 伪元素：每个 div 的第一行高亮 */
+    div::first-line {
+        color: #8a3b1c;
+        font-weight: bold;
+    }
+
+    /* 底部公告区：深色底、浅色字，压住整个页面 */
+    .notice {
+        background-color: #3f3122;
+        color: #f0e2c2;
+        font-size: 88%;
+        padding: 22px 34px 26px;
+        line-height: 2.1;
+        letter-spacing: 1px;
+        border-top: 4px solid #b8912f;
+    }
+
+    /* 深色底上不能沿用统一的首行高亮色，单独提亮，保证看得清 */
+    .notice::first-line {
+        color: #f7d98a;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ① 顶部标题区 -->
+    <div class="title-area">
+        <h1>城市诗歌朗诵夜<br>Poetry Reading Night</h1>
+    </div>
+
+    <!-- ② 活动介绍区 -->
+    <div class="intro-area">
+        <h2 id="intro">活动介绍</h2>
+
+        <p>城市诗歌朗诵夜由本校青年文学社与读书协会共同发起，每学期举办一次。我们想做的事其实很简单：在入夜之后，把一间报告厅的灯关掉大半，只留一盏台灯，然后请愿意开口的人，把自己最喜欢的诗读出来，再讲讲它为什么值得被一遍遍读出声。</p>
+
+        <p>"举头望明月，低头思故乡"。这两句几乎所有人都背过，却很少有人真的在某个夜晚抬头看过月亮。今年的开场篇定的就是李白的《静夜思》，我们希望它能把这些年背下来的句子，重新变回一种可以听见的声音。</p>
+
+        <p>活动不设门槛，也不限古今中外。你可以读唐诗，可以读里尔克，可以用普通话，也可以用家乡方言。现场准备了折叠椅、热茶和一台老唱机，剩下的交给声音本身。</p>
+
+        <p id="intro">重要提示：报名截止到本周五晚八点，逾期不补录；朗诵篇目请控制在八分钟以内，超时会有铃声提示；请自备纸本诗集，现场不提供打印稿；报告厅内禁止饮食，热茶统一放在门厅。</p>
+    </div>
+
+    <!-- ③ 活动报名信息表格区 -->
+    <div class="table-area">
+        <h3>报名信息一览</h3>
+        <table>
+            <tr>
+                <th>序号</th>
+                <th>朗诵者</th>
+                <th>朗诵篇目</th>
+                <th>所属部分</th>
+                <th>报名状态</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td>林小满</td>
+                <td>《静夜思》· 李白</td>
+                <td>古典回声</td>
+                <td><a href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">已确认</a></td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td>周叙白</td>
+                <td>《秋日》· 里尔克</td>
+                <td>古典回声</td>
+                <td><a href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">已确认</a></td>
+            </tr>
+            <tr>
+                <td>03</td>
+                <td>陈砚舟</td>
+                <td>《雨巷》· 戴望舒</td>
+                <td>城市切片</td>
+                <td><a href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">待确认</a></td>
+            </tr>
+            <tr>
+                <td>04</td>
+                <td>许清和</td>
+                <td>《再别康桥》· 徐志摩</td>
+                <td>城市切片</td>
+                <td><a href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">已确认</a></td>
+            </tr>
+            <tr>
+                <td>05</td>
+                <td>现场报名</td>
+                <td>自由朗读（不限篇目）</td>
+                <td>自由朗读</td>
+                <td><a href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">现场登记</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ④ 页面链接区 -->
+    <div class="link-area">
+        <div>
+            <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">查看往期活动照片 →</a>
+            <br>
+            <a class="blue" href="https://tccwuu.github.io/wu-0342-work2/wu-0342-work2/wu-0342-work2%20(1).html">在线咨询活动详情 →</a>
+        </div>
+    </div>
+
+    <!-- ⑤ 底部公告区 -->
+    <div class="notice">
+        公告一：朗诵夜本周六晚七点开始，地点在图书馆三层小报告厅，请提前十五分钟入场签到。<br>
+        公告二：现场设手风琴与吉他即兴伴奏，会乐器的同学可提前联系负责人报名参与。<br>
+        公告三：活动全程录像并整理成播客，报名即视为同意声音被收录，不愿意请提前说明。<br>
+        公告四：散场后请带走纸本诗集与随身物品，报告厅十点整统一闭馆。
+    </div>
+
+</div>
+
+</body>
+</html>
